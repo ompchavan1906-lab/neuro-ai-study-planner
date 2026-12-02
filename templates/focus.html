@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="neon-text">Focus Matrix</h1>
+    <p class="subtitle">Neural Pomodoro Timer</p>
+</div>
+
+<div class="focus-container">
+    <div class="timer-card">
+        <div class="timer-circle">
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-progress" id="timerProgress"></div>
+        </div>
+        <div class="timer-controls">
+            <button id="startBtn" class="btn-primary">
+                <i class="fas fa-play"></i> Start Focus
+            </button>
+            <button id="stopBtn" class="btn-secondary" style="display: none;">
+                <i class="fas fa-stop"></i> Stop
+            </button>
+        </div>
+    </div>
+
+    <div class="session-stats">
+        <div class="stat-card small">
+            <div class="stat-value" id="sessionsCount">0</div>
+            <div class="stat-label">Sessions</div>
+        </div>
+        <div class="stat-card small">
+            <div class="stat-value" id="totalTime">0m</div>
+            <div class="stat-label">Total Time</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Pomodoro Timer
+let timeLeft = 25 * 60;
+let isRunning = false;
+let timerInterval;
+let sessions = 0;
+let totalMinutes = 0;
+
+const timerDisplay = document.getElementById('timerDisplay');
+const timerProgress = document.getElementById('timerProgress');
+const startBtn = document.getElementById('startBtn');
+const stopBtn = document.getElementById('stopBtn');
+const sessionsCount = document.getElementById('sessionsCount');
+const totalTime = document.getElementById('totalTime');
+
+function updateDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    
+    const progress = ((25 * 60 - timeLeft) / (25 * 60)) * 100;
+    timerProgress.style.strokeDashoffset = 440 - (progress * 4.4);
+}
+
+function startTimer() {
+    isRunning = true;
+    startBtn.style.display = 'none';
+    stopBtn.style.display = 'inline-flex';
+    
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateDisplay();
+        
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            sessions++;
+            totalMinutes += 25;
+            sessionsCount.textContent = sessions;
+            totalTime.textContent = `${totalMinutes}m`;
+            
+            // Session complete animation
+            timerDisplay.classList.add('complete');
+            setTimeout(() => timerDisplay.classList.remove('complete'), 1000);
+            
+            timeLeft = 25 * 60;
+            updateDisplay();
+            
+            isRunning = false;
+            startBtn.style.display = 'inline-flex';
+            stopBtn.style.display = 'none';
+        }
+    }, 1000);
+}
+
+startBtn.addEventListener('click', startTimer);
+stopBtn.addEventListener('click', () => {
+    clearInterval(timerInterval);
+    isRunning = false;
+    startBtn.style.display = 'inline-flex';
+    stopBtn.style.display = 'none';
+    timeLeft = 25 * 60;
+    updateDisplay();
+});
+</script>
+{% endblock %}

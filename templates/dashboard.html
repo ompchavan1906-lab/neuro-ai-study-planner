@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="page-header">
+        <h1 class="neon-text">Neural Dashboard</h1>
+        <p class="subtitle">Welcome to your AI-powered study universe</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <div class="stat-value">{{ stats.total_subjects }}</div>
+            <div class="stat-label">Total Subjects</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-history"></i>
+            </div>
+            <div class="stat-value">{{ stats.study_sessions }}</div>
+            <div class="stat-label">Sessions</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-value">{{ stats.focus_hours }}h</div>
+            <div class="stat-label">Focus Hours</div>
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <div class="action-card">
+            <h3>🚀 Quick Start</h3>
+            <p>Generate your personalized study plan in 30 seconds</p>
+            <a href="/planner" class="btn-primary">Neural Planner</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

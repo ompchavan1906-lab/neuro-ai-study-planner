@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>My Subjects</h1>
+
+<div class="card">
+Mathematics - 40h
+</div>
+
+<div class="card">
+Computer Science - 30h
+</div>
+
+<div class="card">
+English - 30h
+</div>
+
+{% endblock %}

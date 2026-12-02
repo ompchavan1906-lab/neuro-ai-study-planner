@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NeuroAI Study Planner{% endblock %}</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-grid"></div>
+        <div class="bg-lines"></div>
+    </div>
+
+    <!-- Interactive Robot -->
+    <div class="robot-container">
+        <div class="robot">
+            <div class="robot-head">
+                <div class="robot-eyes">
+                    <div class="eye left"></div>
+                    <div class="eye right"></div>
+                </div>
+                <div class="robot-antenna">
+                    <div class="antenna-ball"></div>
+                </div>
+            </div>
+            <div class="robot-body">
+                <div class="robot-screen">
+                    <div class="screen-glow"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-brain"></i>
+            <span>NeuroAI</span>
+        </div>
+        <nav class="nav">
+            
+            <a href="/" class="{% if request.path == '/' %}active{% endif %}">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+
+
+            </a>
+            <a href="/subjects" class="{% if request.endpoint == 'subjects' %}active{% endif %}">
+                <i class="fas fa-book"></i>
+                <span>Subjects</span>
+            </a>
+            <a href="/planner" class="{% if request.endpoint == 'planner' %}active{% endif %}">
+                <i class="fas fa-calendar-check"></i>
+                <span>Planner</span>
+            </a>
+            <a href="/focus" class="{% if request.endpoint == 'focus' %}active{% endif %}">
+                <i class="fas fa-clock"></i>
+                <span>Focus</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

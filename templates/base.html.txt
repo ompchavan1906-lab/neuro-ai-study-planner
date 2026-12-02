@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2 class="logo">Neuro AI</h2>
+
+<a href="/">Dashboard</a>
+<a href="/subjects">Subjects</a>
+<a href="/planner">Study Planner</a>
+<a href="/focus">Focus Tracker</a>
+
+</div>
+
+<div class="main">
+{% block content %}{% endblock %}
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

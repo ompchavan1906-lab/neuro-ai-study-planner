@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Welcome to Neuro AI</h1>
+
+<div class="card">Total Subjects: 3</div>
+<div class="card">Study Sessions: 1</div>
+<div class="card">Focus Hours: 0.4h</div>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>AI Study Planner</h1>
+
+<form method="POST">
+<input name="subjects" placeholder="Subjects">
+<input name="hours" placeholder="Hours">
+<input name="focus" placeholder="Focus">
+
+<button>Generate AI Plan</button>
+</form>
+
+<div id="loading">🤖 AI Thinking...</div>
+
+{% if output %}
+<div class="card">
+<pre id="ai">{{output}}</pre>
+</div>
+{% endif %}
+
+{% endblock %}

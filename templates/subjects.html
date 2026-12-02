@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="neon-text">Neural Subjects</h1>
+    <p class="subtitle">Master your academic universe</p>
+</div>
+
+<div class="subjects-grid">
+    {% for subject in subjects %}
+    <div class="subject-card">
+        <div class="subject-header">
+            <h3>{{ subject.name }}</h3>
+            <div class="subject-hours">{{ subject.hours }}h</div>
+        </div>
+        <div class="subject-topics">
+            {% for topic in subject.topics[:3] %}
+            <span class="topic-tag">{{ topic }}</span>
+            {% endfor %}
+        </div>
+        <div class="subject-progress">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ (loop.index * 25) }}%"></div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
